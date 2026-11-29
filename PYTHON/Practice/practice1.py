@@ -135,19 +135,19 @@
 
 # 7. Armstrong Number — उदा. 153 → Armstrong
 
-num = int(input("Enter a number : "))
-total = 0
-temp = num
-power = len(str(num))
+# num = int(input("Enter a number : "))
+# total = 0
+# temp = num
+# power = len(str(num))
 
-while temp > 0:
-     digit = temp % 10 
-     total = total + digit ** power
-     temp = temp // 10
-     if total == num:
-          print("is Amstrong number")
-     else:
-          print("not a Amstrong number")
+# while temp > 0:
+#      digit = temp % 10 
+#      total = total + digit ** power
+#      temp = temp // 10
+#      if total == num:
+#           print("is Amstrong number")
+#      else:
+#           print("not a Amstrong number")
 
 
 
@@ -181,3 +181,18 @@ while temp > 0:
 #           print("is Amstrong number")
 #      else:
 #           print("not a Amstrong number")
+
+
+
+#Write a Python program to print Hello World
+# greet = "Hello world"
+# print(greet)
+
+
+# #Write a program to print the multiplication table of a number.
+# num = int(input("Enter a number: "))
+# for i in range(1, 11):
+#     print(num, "x", i, "=", num * i)
+
+
+#Write a program to find the sum of first N natural numbers.
