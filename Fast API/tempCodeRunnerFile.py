@@ -1,2 +1,13 @@
-import fastapi
-print(fastapi.__version__)
+from fastapi import FastAPI
+
+app = FastAPI()
+
+
+@app.get("/")
+def home():
+     return "Welcome to FastAPI series !"
+
+
+@app.get("/contact")
+def contact():
+     return "You can connect us any time."
