@@ -1,7 +1,7 @@
 from sqlalchemy import Column, String, Integer, DateTime, Boolean
 from src.utils.db import Base
 
-class TaskModel(Base):
+class UserModel(Base):
      __tablename__ = "user_table"
 
      id = Column(Integer, primary_key=True)
