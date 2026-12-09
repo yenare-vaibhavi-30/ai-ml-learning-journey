@@ -6,6 +6,7 @@ from pwdlib import PasswordHash
 from src.utils.settings import Settings
 from datetime import datetime, timedelta
 import jwt
+from jwt.exceptions import InvalidTokenError
 
 password_hash = PasswordHash.recommended()
 
@@ -57,7 +58,7 @@ def login_user(body:LoginSchema, db:Session):
      exp_time = datetime.now() + timedelta(minutes=Settings.EXP_TIME)
      print(exp_time)
 
-     token = jwt.encode({"_id":user.id, "exp":""}, Settings.SECRET_KEY, Settings.ALGORITHM )
+     token = jwt.encode({"_id": user.id, "exp": int(exp_time.timestamp())},Settings.SECRET_KEY, algorithm=Settings.ALGORITHM)
 
      return {"token":token}
 
@@ -65,9 +66,26 @@ def login_user(body:LoginSchema, db:Session):
 ## TOKEN Send - 
 
 def is_authenticated(request:Request, db:Session):
-     token = request.headers.get("authorization")
-     token = token.split(" ")[-1]
+     try:
+          token = request.headers.get("authorization")
+          if not token:
+               raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorized")
 
-     data = jwt.decode(token, Settings.SECRET_KEY, Settings.ALGORITHM)
-     print(data)
-     return "Done"
+          token = token.split(" ")[-1]
+
+          data = jwt.decode(token,Settings.SECRET_KEY,algorithms=[Settings.ALGORITHM])
+          user_id = data.get("_id")
+          exp_time = int(data.get("exp"))
+
+          current_time = datetime.now().timestamp()
+          if current_time > exp_time:
+               raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorized")
+
+          user = db.query(UserModel).filter(UserModel.id == user_id).first()
+          if not user:
+               raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorized")
+
+          return user
+     
+     except InvalidTokenError:
+          raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="You are unauthorized")
